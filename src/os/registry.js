@@ -10,16 +10,16 @@ import { profile } from '../data';
 
 // Every app on the system. `href` apps open a link instead of a window.
 export const apps = [
-    { id: 'about', label: 'About', title: 'About Prajjwal', icon: User, color: '#89b4fa', component: AboutApp, size: { w: 640, h: 540 } },
-    { id: 'projects', label: 'Projects', title: 'Projects', icon: FolderSimple, color: '#74c7ec', component: ProjectsApp, size: { w: 880, h: 540 } },
-    { id: 'trophies', label: 'Honours', title: 'Honours', icon: Trophy, color: '#f9e2af', component: TrophiesApp, size: { w: 640, h: 580 } },
-    { id: 'experience', label: 'Experience', title: 'Experience', icon: NotePencil, color: '#fab387', component: ExperienceApp, size: { w: 720, h: 460 } },
-    { id: 'skills', label: 'Skills', title: 'Skills', icon: GearSix, color: '#cba6f7', component: SkillsApp, size: { w: 700, h: 480 } },
-    { id: 'mail', label: 'Contact', title: 'Contact', icon: EnvelopeSimple, color: '#94e2d5', component: MailApp, size: { w: 620, h: 520 } },
-    { id: 'terminal', label: 'Terminal', title: 'Terminal', icon: TerminalWindow, color: '#a6e3a1', component: TerminalApp, size: { w: 660, h: 420 } },
+    { id: 'about', label: 'About', title: 'About Prajjwal', icon: User, color: '#4d8cf5', component: AboutApp, size: { w: 640, h: 540 } },
+    { id: 'projects', label: 'Projects', title: 'Projects', icon: FolderSimple, color: '#38bdf8', component: ProjectsApp, size: { w: 880, h: 540 } },
+    { id: 'trophies', label: 'Honours', title: 'Honours', icon: Trophy, color: '#fbbf24', component: TrophiesApp, size: { w: 640, h: 580 } },
+    { id: 'experience', label: 'Experience', title: 'Experience', icon: NotePencil, color: '#fb923c', component: ExperienceApp, size: { w: 720, h: 460 } },
+    { id: 'skills', label: 'Skills', title: 'Skills', icon: GearSix, color: '#a78bfa', component: SkillsApp, size: { w: 700, h: 480 } },
+    { id: 'mail', label: 'Contact', title: 'Contact', icon: EnvelopeSimple, color: '#2dd4bf', component: MailApp, size: { w: 620, h: 520 } },
+    { id: 'terminal', label: 'Terminal', title: 'Terminal', icon: TerminalWindow, color: '#4ade80', component: TerminalApp, size: { w: 660, h: 420 } },
     // Resume only appears once profile.resume points at a file
     ...(profile.resume ? [
-    { id: 'resume', label: 'Resume', title: 'Resume', icon: FilePdf, color: '#f38ba8', href: profile.resume },
+    { id: 'resume', label: 'Resume', title: 'Resume', icon: FilePdf, color: '#ff5370', href: profile.resume },
     ] : []),
 ];
 

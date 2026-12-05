@@ -22,11 +22,11 @@ const useBoot = () => {
   const reduce = useReducedMotion();
   const [booting, setBooting] = useState(() => {
     if (reduce) return false;
-    try { return !sessionStorage.getItem('prajjwalos-booted'); } catch { return true; }
+    try { return !sessionStorage.getItem('kali-booted'); } catch { return true; }
   });
   const done = useCallback(() => {
     setBooting(false);
-    try { sessionStorage.setItem('prajjwalos-booted', '1'); } catch { /* storage unavailable */ }
+    try { sessionStorage.setItem('kali-booted', '1'); } catch { /* storage unavailable */ }
   }, []);
   return [booting, done];
 };

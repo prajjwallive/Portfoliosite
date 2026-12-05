@@ -10,7 +10,7 @@ const HeaderButton = ({ label, glyph, onClick, danger }) => (
         onClick={(e) => { e.stopPropagation(); onClick(); }}
         aria-label={label}
         title={label}
-        className={`grid h-6 w-6 place-items-center rounded-full bg-surface text-[13px] font-bold leading-none text-ink ${danger ? 'hover:bg-[#f38ba8] hover:text-crust' : 'hover:bg-[#45475a]'}`}
+        className={`grid h-6 w-6 place-items-center rounded-md bg-surface text-[13px] font-bold leading-none text-ink ${danger ? 'hover:bg-[#ff5370] hover:text-crust' : 'hover:bg-[#343950]'}`}
     >
         {glyph}
     </button>
@@ -58,7 +58,7 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
                 animate={minimized ? { opacity: 0, scale: 0.2, x: -400 } : { opacity: 1, scale: 1, x: 0 }}
                 transition={reduce ? { duration: 0 } : spring}
                 style={{ pointerEvents: minimized ? 'none' : 'auto', transformOrigin: 'left center' }}
-                className={`flex h-full flex-col overflow-hidden rounded-[10px] bg-base shadow-window ${focused ? '' : 'opacity-95'}`}
+                className={`flex h-full flex-col overflow-hidden rounded-md bg-base shadow-window ${focused ? '' : 'opacity-95'}`}
             >
                 {/* Header bar: drag handle, title left, controls right */}
                 <div

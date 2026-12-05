@@ -78,7 +78,8 @@ const Desktop = () => {
         <div className="fixed inset-0 overflow-hidden select-none">
             <Wallpaper />
             <Panel
-                activeTitle={frontId ? getApp(frontId).title : 'prajjwal@prajjwalos'}
+                apps={apps}
+                activeTitle={frontId ? getApp(frontId).title : 'prajjwal@kali'}
                 workspace={workspace}
                 workspaces={WORKSPACES}
                 occupied={[...new Set(stack.map((id) => wsOf[id] || 1))]}
@@ -138,16 +139,16 @@ const Desktop = () => {
                     transition={{ delay: 0.5, type: 'spring', stiffness: 200, damping: 20 }}
                     className="absolute bottom-6 left-24 hidden w-72 cursor-grab rounded-lg bg-mantle p-4 font-mono text-[12px] leading-relaxed shadow-window active:cursor-grabbing lg:block"
                 >
-                    <p className="font-bold text-accent">guest@prajjwalos</p>
+                    <p className="font-bold text-accent">guest@kali</p>
                     <dl className="mt-2 grid grid-cols-[4.5rem_1fr] gap-y-0.5">
-                        <dt className="text-[#cba6f7]">OS</dt><dd>PrajjwalOS Linux x86_64</dd>
-                        <dt className="text-[#cba6f7]">WM</dt><dd>pa-wm (floating)</dd>
-                        <dt className="text-[#cba6f7]">Shell</dt><dd>bash 5.2</dd>
-                        <dt className="text-[#cba6f7]">Host</dt><dd>Chitwan, Nepal</dd>
-                        <dt className="text-[#cba6f7]">Stack</dt><dd>ESP32, LoRa, Python, C</dd>
+                        <dt className="text-[#5c9dff]">OS</dt><dd>Kali GNU/Linux Rolling x86_64</dd>
+                        <dt className="text-[#5c9dff]">WM</dt><dd>xfwm4</dd>
+                        <dt className="text-[#5c9dff]">Shell</dt><dd>zsh 5.9</dd>
+                        <dt className="text-[#5c9dff]">Host</dt><dd>Chitwan, Nepal</dd>
+                        <dt className="text-[#5c9dff]">Stack</dt><dd>ESP32, LoRa, Python, C</dd>
                     </dl>
                     <p className="mt-3 text-muted">
-                        Super+click a workspace to switch. Open Terminal and run <span className="text-[#a6e3a1]">help</span> or <span className="text-[#a6e3a1]">sudo hire prajjwal</span>.
+                        Super+click a workspace to switch. Open Terminal and run <span className="text-[#4ade80]">help</span> or <span className="text-[#4ade80]">sudo hire prajjwal</span>.
                     </p>
                 </motion.aside>
 

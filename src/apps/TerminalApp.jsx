@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { profile, projects, wins, experiences, skillGroups } from '../data';
 
-const PROMPT = 'guest@prajjwalos:~$';
+const TOP = '┌──(guest㉿kali)-[~]';
+const BOTTOM = '└─$';
 
-const commands = ['help', 'whoami', 'about', 'projects', 'project', 'wins', 'experience', 'skills', 'contact', 'resume', 'github', 'linkedin', 'open', 'date', 'echo', 'clear', 'sudo'];
+const commands = ['help', 'whoami', 'about', 'projects', 'project', 'wins', 'experience', 'skills', 'contact', 'nmap', 'resume', 'github', 'linkedin', 'open', 'date', 'echo', 'clear', 'sudo'];
 const apps = ['about', 'projects', 'trophies', 'experience', 'skills', 'mail'];
 
 const help = [
@@ -15,6 +16,7 @@ const help = [
     ['experience', 'work history'],
     ['skills', 'toolkit'],
     ['contact', 'ways to reach me'],
+    ['nmap', 'scan my open ports (skills)'],
     ['resume', 'open the CV'],
     ['open <app>', `open a window (${apps.join(', ')})`],
     ['clear', 'clear the screen'],
@@ -23,7 +25,7 @@ const help = [
 // A small interactive shell that reads from the same portfolio data
 const TerminalApp = ({ openApp }) => {
     const [lines, setLines] = useState([
-        { text: 'PrajjwalOS Linux terminal (bash). Type "help" to see what I can do.', tone: 'dim' },
+        { text: 'Kali GNU/Linux terminal (zsh). Type "help" to see what I can do.', tone: 'dim' },
     ]);
     const [input, setInput] = useState('');
     const [history, setHistory] = useState([]);
@@ -76,6 +78,12 @@ const TerminalApp = ({ openApp }) => {
             case 'skills':
                 skillGroups.forEach((g) => say(`  ${g.title.padEnd(16)} ${g.skills.join(', ')}`));
                 break;
+            case 'nmap':
+                say('Starting Nmap scan on prajjwal.local', 'dim');
+                say('PORT        STATE  SERVICE');
+                skillGroups.forEach((g, i) => say(`${String([22, 80, 443, 1883, 8080, 31337][i % 6] + '/tcp').padEnd(11)} open   ${g.title.toLowerCase().replace(/[^a-z]+/g, '-')}: ${g.skills.join(', ')}`));
+                say(`Nmap done: 1 host up, ${skillGroups.length} open ports.`, 'dim');
+                break;
             case 'contact':
                 if (profile.email) say(`email     ${profile.email}`);
                 say(`github    ${profile.github}`, 'link');
@@ -111,10 +119,10 @@ const TerminalApp = ({ openApp }) => {
                 setLines([]);
                 return;
             default:
-                say(`bash: command not found: ${cmd}. Type "help".`, 'err');
+                say(`zsh: command not found: ${cmd}. Type "help".`, 'err');
         }
 
-        setLines((l) => [...l, { text: `${PROMPT} ${raw}`, tone: 'cmd' }, ...out]);
+        setLines((l) => [...l, { text: TOP, tone: 'prompt' }, { text: `${BOTTOM} ${raw}`, tone: 'cmd' }, ...out]);
     };
 
     const onKeyDown = (e) => {
@@ -140,23 +148,25 @@ const TerminalApp = ({ openApp }) => {
     };
 
     const toneClass = {
-        cmd: 'text-[#E5E5EA]',
-        dim: 'text-[#8E8E93]',
-        hi: 'text-[#64D2FF] font-semibold',
-        err: 'text-[#FF6961]',
-        link: 'text-[#30D158] underline decoration-dotted',
+        prompt: 'text-[#5c9dff] font-bold',
+        cmd: 'text-[#e6e9f2]',
+        dim: 'text-[#8b93a7]',
+        hi: 'text-[#5c9dff] font-semibold',
+        err: 'text-[#ff5370]',
+        link: 'text-[#4ade80] underline decoration-dotted',
     };
 
     return (
         <div
             onClick={() => inputRef.current?.focus()}
-            className="os-scroll h-full bg-[#1C1C1E]/95 p-4 font-mono text-[13px] leading-relaxed text-[#E5E5EA] cursor-text"
+            className="os-scroll h-full bg-crust p-4 font-mono text-[13px] leading-relaxed text-[#E5E5EA] cursor-text"
         >
             {lines.map((l, i) => (
                 <pre key={i} className={`whitespace-pre-wrap break-words ${toneClass[l.tone] || ''}`}>{l.text}</pre>
             ))}
+            <p className="font-bold text-[#5c9dff]">{TOP}</p>
             <div className="flex items-center gap-2" ref={bottomRef}>
-                <span className="text-[#30D158] shrink-0">{PROMPT}</span>
+                <span className="shrink-0 font-bold text-[#5c9dff]">{BOTTOM}</span>
                 <input
                     ref={inputRef}
                     value={input}
@@ -166,7 +176,7 @@ const TerminalApp = ({ openApp }) => {
                     spellCheck={false}
                     autoComplete="off"
                     aria-label="Terminal input"
-                    className="flex-1 bg-transparent outline-none caret-[#30D158]"
+                    className="flex-1 bg-transparent outline-none caret-[#4ade80]"
                 />
             </div>
         </div>

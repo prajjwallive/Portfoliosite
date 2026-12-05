@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { WifiHigh, SpeakerHigh, BatteryFull } from '@phosphor-icons/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { WifiHigh, SpeakerHigh, BatteryFull, Hexagon, CaretDown } from '@phosphor-icons/react';
 import { profile } from '../data';
+import AppIcon from './AppIcon';
 
 // Nepal time, refreshed every 15 seconds
 export const useClock = () => {
@@ -22,26 +23,64 @@ export const useClock = () => {
     return now;
 };
 
-// Waybar-style top panel: workspaces left, window title centre, status right
-const Panel = ({ activeTitle, workspace, workspaces, occupied, onWorkspace, onOpen }) => {
+// XFCE-style top panel: Applications menu and workspaces left, window title centre, status right
+const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace, onOpen }) => {
     const clock = useClock();
+    const [menu, setMenu] = useState(false);
+    const menuRef = useRef(null);
+
+    useEffect(() => {
+        if (!menu) return;
+        const close = (e) => { if (!menuRef.current?.contains(e.target)) setMenu(false); };
+        const esc = (e) => { if (e.key === 'Escape') setMenu(false); };
+        document.addEventListener('pointerdown', close);
+        document.addEventListener('keydown', esc);
+        return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+    }, [menu]);
+
+    const launch = (a) => { setMenu(false); onOpen(a.id); };
 
     return (
         <header className="absolute inset-x-0 top-0 z-[1000] grid h-8 grid-cols-[1fr_auto_1fr] items-center bg-mantle px-2 text-[13px] font-medium">
-            <nav className="flex items-center gap-1" aria-label="Workspaces">
-                <button onClick={() => onOpen('about')} className="mr-1 rounded-md px-2 py-0.5 font-black text-accent hover:bg-surface" aria-label="About Prajjwal">pa</button>
-                {workspaces.map((w) => (
+            <div className="flex items-center gap-2">
+                <div className="relative" ref={menuRef}>
                     <button
-                        key={w}
-                        onClick={() => onWorkspace(w)}
-                        aria-label={`Workspace ${w}`}
-                        aria-current={w === workspace}
-                        className={`h-6 min-w-6 rounded-md px-1.5 tabular-nums ${w === workspace ? 'bg-accent text-crust' : occupied.includes(w) ? 'bg-surface text-ink' : 'text-muted hover:bg-surface'}`}
+                        onClick={() => setMenu((m) => !m)}
+                        aria-expanded={menu}
+                        aria-haspopup="menu"
+                        className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 font-semibold hover:bg-surface ${menu ? 'bg-surface' : ''}`}
                     >
-                        {w}
+                        <Hexagon size={16} weight="fill" className="text-accent" aria-hidden />
+                        Applications
+                        <CaretDown size={11} weight="bold" aria-hidden />
                     </button>
-                ))}
-            </nav>
+                    {menu && (
+                        <ul role="menu" className="absolute left-0 top-8 w-56 rounded-md bg-base p-1.5 shadow-window">
+                            {apps.map((a) => (
+                                <li key={a.id} role="none">
+                                    <button role="menuitem" onClick={() => launch(a)} className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-left hover:bg-surface">
+                                        <AppIcon app={a} size={22} />
+                                        {a.label}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+                <nav className="flex items-center gap-1" aria-label="Workspaces">
+                    {workspaces.map((w) => (
+                        <button
+                            key={w}
+                            onClick={() => onWorkspace(w)}
+                            aria-label={`Workspace ${w}`}
+                            aria-current={w === workspace}
+                            className={`h-6 min-w-6 rounded-md px-1.5 tabular-nums ${w === workspace ? 'bg-accent text-crust' : occupied.includes(w) ? 'bg-surface text-ink' : 'text-muted hover:bg-surface'}`}
+                        >
+                            {w}
+                        </button>
+                    ))}
+                </nav>
+            </div>
 
             <p className="max-w-[40vw] truncate text-center font-semibold">{activeTitle}</p>
 
@@ -49,7 +88,7 @@ const Panel = ({ activeTitle, workspace, workspaces, occupied, onWorkspace, onOp
                 <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hidden rounded-md px-1.5 py-0.5 text-muted hover:bg-surface hover:text-ink lg:block">GitHub</a>
                 {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hidden rounded-md px-1.5 py-0.5 text-muted hover:bg-surface hover:text-ink lg:block">LinkedIn</a>}
                 <span className="hidden items-center gap-1.5 sm:flex">
-                    <span className="h-2 w-2 rounded-full bg-[#a6e3a1]" /> {profile.status}
+                    <span className="h-2 w-2 rounded-full bg-[#4ade80]" /> {profile.status}
                 </span>
                 <WifiHigh size={16} weight="bold" aria-hidden />
                 <SpeakerHigh size={16} weight="bold" aria-hidden />

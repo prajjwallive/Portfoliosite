@@ -7,14 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#cdd6f4',
-        muted: '#9399b2',
-        hairline: 'rgba(205, 214, 244, 0.10)',
-        base: '#1e1e2e',
-        mantle: '#181825',
-        crust: '#11111b',
-        surface: '#313244',
-        accent: '#89b4fa',
+        ink: '#e6e9f2',
+        muted: '#8b93a7',
+        hairline: 'rgba(230, 233, 242, 0.10)',
+        base: '#1a1d27',
+        mantle: '#12141c',
+        crust: '#0a0c12',
+        surface: '#262a38',
+        accent: '#4d8cf5',
       },
       fontFamily: {
         sans: ['"Figtree Variable"', 'Cantarell', 'Ubuntu', 'sans-serif'],

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
-  PrajjwalOS Linux: a Catppuccin-Mocha rice. Flat opaque windows over a Himalaya wallpaper.
+  Kali-style desktop: dark blue-black windows, Kali blue accent, flat opaque surfaces.
   Shape rule: windows 10px, app icons 28%, controls 6px, pills full.
 */
 @layer base {
@@ -42,11 +42,11 @@
   }
 
   .os-btn-primary {
-    @apply os-btn bg-accent text-crust hover:bg-[#9fc2ff];
+    @apply os-btn bg-accent text-crust hover:bg-[#7aa9ff];
   }
 
   .os-btn-plain {
-    @apply os-btn bg-surface hover:bg-[#45475a];
+    @apply os-btn bg-surface hover:bg-[#343950];
   }
 
   .os-field {
