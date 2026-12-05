@@ -38,7 +38,7 @@ const MobileHome = () => {
             <div className="relative flex h-full flex-col px-5 pt-3 pb-4">
                 <div className="flex items-center justify-between px-2 text-sm font-semibold text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.4)]">
                     <span className="tabular-nums">{time}</span>
-                    <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#28C840]" /> Open to work</span>
+                    <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#28C840]" /> {profile.status}</span>
                 </div>
 
                 <motion.section
@@ -48,7 +48,7 @@ const MobileHome = () => {
                 >
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted">Hello, I'm</p>
                     <h1 className="text-2xl font-bold tracking-tight">{profile.name}</h1>
-                    <p className="text-sm text-muted">{profile.role} building web apps, smart contracts and LoRa devices.</p>
+                    <p className="text-sm text-muted">Assistant Lecturer at United Technical College.</p>
                 </motion.section>
 
                 <ul className="mt-7 grid grid-cols-4 gap-x-4 gap-y-6">

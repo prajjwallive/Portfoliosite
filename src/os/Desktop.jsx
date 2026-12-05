@@ -98,7 +98,7 @@ const Desktop = () => {
                     <p className="text-lg font-semibold text-muted">Hi, I'm</p>
                     <h1 className="text-6xl 2xl:text-8xl font-extrabold tracking-[-0.04em] leading-[0.95]">Prajjwal Adhikari</h1>
                     <p className="mt-4 text-lg 2xl:text-xl font-medium text-ink">
-                        IoT engineer building LoRa trackers, ESP32 products and network tools.
+                        Assistant Lecturer at United Technical College.
                     </p>
                     <p className="mt-5 inline-flex items-center gap-4 text-sm font-semibold text-muted">
                         <span>7 honours</span>
