@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /*
-  Kali-style desktop: dark blue-black windows, Kali blue accent, flat opaque surfaces.
-  Shape rule: windows 10px, app icons 28%, controls 6px, pills full.
+  Authentic dark desktop OS: twilight Himalayan photograph, neutral graphite windows,
+  smoked frosted glass chrome, and one calm system blue accent.
 */
 @layer base {
   html,
@@ -20,7 +20,7 @@
   }
 
   ::selection {
-    @apply bg-accent/25;
+    @apply bg-accent/30 text-white;
   }
 
   :focus-visible {
@@ -30,33 +30,33 @@
 
 @layer components {
   .glass {
-    @apply bg-base/90 backdrop-blur-md;
+    @apply bg-[#18191e]/82 backdrop-blur-2xl;
   }
 
   .app-icon {
-    @apply grid place-items-center rounded-[26%] text-white shadow-icon ring-1 ring-white/15;
+    @apply grid place-items-center rounded-[24%] text-white shadow-icon ring-1 ring-white/15;
   }
 
   .os-btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold transition active:scale-[0.97];
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition active:scale-[0.98];
   }
 
   .os-btn-primary {
-    @apply os-btn bg-accent text-white hover:bg-[#5596ff];
+    @apply os-btn bg-accent text-white shadow-sm hover:bg-[#2563eb];
   }
 
   .os-btn-plain {
-    @apply os-btn bg-surface text-ink hover:bg-[#2a3654];
+    @apply os-btn border border-hairline bg-surface text-ink hover:bg-[#353740];
   }
 
   .os-field {
-    @apply w-full bg-transparent py-2.5 text-[15px] outline-none placeholder:text-muted/70;
+    @apply w-full bg-transparent py-2.5 text-[15px] text-ink outline-none placeholder:text-muted/70;
   }
 
   .os-scroll {
     @apply overflow-y-auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(85, 150, 255, 0.35) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
   }
 }
 

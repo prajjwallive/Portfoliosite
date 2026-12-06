@@ -24,10 +24,10 @@ export const profile = {
 
 // Social links shared across desktop icons, mobile screen, About, Contact, and Terminal
 export const socials = [
-    { id: 'github', label: 'GitHub', handle: '@prajjwallive', href: profile.github, color: '#2b3347' },
+    { id: 'github', label: 'GitHub', handle: '@prajjwallive', href: profile.github, color: '#1f2937' },
     { id: 'linkedin', label: 'LinkedIn', handle: 'prajjwal-adhikari', href: profile.linkedin, color: '#0a66c2' },
     { id: 'facebook', label: 'Facebook', handle: 'prajjwaladk', href: profile.facebook, color: '#1877f2' },
-    { id: 'instagram', label: 'Instagram', handle: '@prajjwal_live', href: profile.instagram, color: '#e1306c' },
+    { id: 'instagram', label: 'Instagram', handle: '@prajjwal_live', href: profile.instagram, color: '#c13584' },
 ];
 
 // Services and teaching engagements available for hire

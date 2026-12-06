@@ -2,57 +2,53 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import KaliLogo from './KaliLogo';
 
-const log = [
-    'Reached target Basic System',
-    'Mounted /home/prajjwal/cyber-embedded-lab',
-    'Started Network Security & Packet Monitor (netsec)',
-    'Started LoRa & ESP32 Telemetry Daemon (lora-gw)',
-    'Loaded UTEC Teaching & Workshops Profile',
-    'Reached target Graphical Interface',
+const steps = [
+    'Starting Kali Desktop Session',
+    'Loading Network & Security Profile',
+    'Mounting Portfolio Workspace',
+    'Ready',
 ];
 
-// GRUB menu, then a systemd-style boot log. Click anywhere to skip.
+// Quiet native dark OS startup splash. Click anywhere to skip.
 const Boot = ({ onDone }) => {
-    const [phase, setPhase] = useState('grub');
-    const [n, setN] = useState(0);
+    const [step, setStep] = useState(0);
 
     useEffect(() => {
-        if (phase === 'grub') { const id = setTimeout(() => setPhase('log'), 1100); return () => clearTimeout(id); }
-        if (n >= log.length) { const id = setTimeout(onDone, 450); return () => clearTimeout(id); }
-        const id = setTimeout(() => setN((v) => v + 1), 230);
+        if (step >= steps.length) {
+            const id = setTimeout(onDone, 260);
+            return () => clearTimeout(id);
+        }
+        const id = setTimeout(() => setStep((v) => v + 1), 220);
         return () => clearTimeout(id);
-    }, [phase, n, onDone]);
+    }, [step, onDone]);
+
+    const pct = Math.min(100, Math.round((step / steps.length) * 100));
 
     return (
         <motion.div
             onClick={onDone}
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.4 } }}
-            className="fixed inset-0 z-[2000] cursor-pointer bg-crust p-6 font-mono text-[13px] leading-6 text-ink"
+            exit={{ opacity: 0, transition: { duration: 0.35 } }}
+            className="fixed inset-0 z-[2000] grid cursor-pointer place-items-center bg-crust p-6 text-ink"
             role="status"
-            aria-label="Starting Kali GNU/Linux"
+            aria-label="Starting desktop workspace"
         >
-            {phase === 'grub' ? (
-                <div className="mx-auto mt-10 max-w-xl">
-                    <div className="mb-3 flex items-center justify-center gap-2 text-accent">
-                        <KaliLogo size={24} />
-                        <p className="text-muted">GNU GRUB  version 2.12</p>
-                    </div>
-                    <ul className="mt-4 bg-base p-3">
-                        <li className="bg-accent px-2 text-crust">*Kali GNU/Linux</li>
-                        <li className="px-2">Advanced options for Kali GNU/Linux</li>
-                        <li className="px-2">Kali GNU/Linux, with Linux 6.8 (recovery mode)</li>
-                    </ul>
-                    <p className="mt-4 text-muted">The highlighted entry will be executed automatically in 1s.</p>
+            <div className="flex w-full max-w-xs flex-col items-center text-center">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl border border-white/[0.10] bg-base text-accent shadow-window">
+                    <KaliLogo size={36} />
                 </div>
-            ) : (
-                <>
-                    <p className="text-muted">Kali GNU/Linux Rolling kali tty1</p>
-                    {log.slice(0, n).map((msg) => (
-                        <p key={msg}><span className="text-[#4ade80]">[  OK  ]</span> {msg}</p>
-                    ))}
-                </>
-            )}
+                <p className="mt-4 text-sm font-semibold tracking-tight text-ink">Prajjwal Adhikari</p>
+                <p className="mt-0.5 text-xs text-muted">Assistant Lecturer · United Technical College</p>
+                <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                    <div
+                        className="h-full rounded-full bg-accent transition-[width] duration-200"
+                        style={{ width: `${pct}%` }}
+                    />
+                </div>
+                <p className="mt-2.5 font-mono text-[11px] text-muted">
+                    {steps[Math.min(step, steps.length - 1)]}
+                </p>
+            </div>
         </motion.div>
     );
 };

@@ -178,7 +178,7 @@ const TerminalApp = ({ openApp }) => {
     return (
         <div
             onClick={() => inputRef.current?.focus()}
-            className="os-scroll h-full bg-crust p-4 font-mono text-[13px] leading-relaxed text-[#E5E5EA] cursor-text"
+            className="os-scroll h-full bg-[#161b22] p-4 font-mono text-[13px] leading-relaxed text-[#e6edf3] cursor-text"
         >
             {lines.map((l, i) => (
                 <pre key={i} className={`whitespace-pre-wrap break-words ${toneClass[l.tone] || ''}`}>{l.text}</pre>

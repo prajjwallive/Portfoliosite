@@ -20,11 +20,11 @@ const writeBest = (n) => {
     try { localStorage.setItem('kali-flappy-best', String(n)); } catch { /* storage unavailable */ }
 };
 
-// Kali-themed Flappy Bird ("Flappy Packet"): fly a data packet through firewall gates
+// Moody twilight-alpine Flappy Packet game matching the dark OS aesthetic
 const FlappyApp = () => {
     const canvasRef = useRef(null);
     const stateRef = useRef({
-        phase: 'ready', // 'ready' | 'playing' | 'over'
+        phase: 'ready',
         y: H / 2,
         vy: 0,
         pipes: [],
@@ -115,7 +115,6 @@ const FlappyApp = () => {
                 s.y += s.vy * dt;
                 s.flapAnim = Math.max(0, s.flapAnim - dt * 5);
 
-                // Spawn and advance firewall gates
                 const tail = s.pipes[s.pipes.length - 1];
                 if (!tail || W - tail.x >= SPAWN_DIST) {
                     const margin = 64 + PIPE_GAP / 2;
@@ -133,7 +132,6 @@ const FlappyApp = () => {
                         s.score += 1;
                         setScore(s.score);
                     }
-                    // Circle-vs-rect collision with slightly forgiving 2px padding
                     const hitX = BIRD_X + BIRD_R - 2 > p.x && BIRD_X - BIRD_R + 2 < p.x + PIPE_W;
                     if (hitX) {
                         const topEdge = p.gapY - PIPE_GAP / 2;
@@ -145,13 +143,12 @@ const FlappyApp = () => {
                 }
                 s.pipes = s.pipes.filter((p) => p.x + PIPE_W > -12);
 
-                if (s.y - BIRD_R < 0 || s.y + BIRD_R > H - 14) {
-                    s.y = Math.max(BIRD_R, Math.min(H - 14 - BIRD_R, s.y));
+                if (s.y - BIRD_R < 0 || s.y + BIRD_R > H - 18) {
+                    s.y = Math.max(BIRD_R, Math.min(H - 18 - BIRD_R, s.y));
                     crash();
                 }
             }
 
-            // Update telemetry trail particles
             for (const pt of s.particles) {
                 pt.x += pt.vx * dt;
                 pt.y += pt.vy * dt;
@@ -159,93 +156,74 @@ const FlappyApp = () => {
             }
             s.particles = s.particles.filter((pt) => pt.life > 0);
 
-            // Render Kali obsidian background + scrolling network grid
-            ctx.fillStyle = '#060911';
+            // Moody twilight slate sky matching the desktop wallpaper
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, '#141720');
+            sky.addColorStop(1, '#232836');
+            ctx.fillStyle = sky;
             ctx.fillRect(0, 0, W, H);
 
-            ctx.strokeStyle = 'rgba(54, 123, 240, 0.10)';
-            ctx.lineWidth = 1;
-            for (let gx = -s.scroll; gx < W; gx += 48) {
-                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-            }
-            for (let gy = 0; gy < H; gy += 48) {
-                ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-            }
-
-            // Render Firewall Gates
+            // Subtle slate pillars (Firewall Gates)
             for (const p of s.pipes) {
                 const topH = p.gapY - PIPE_GAP / 2;
                 const botY = p.gapY + PIPE_GAP / 2;
-                const botH = H - 14 - botY;
+                const botH = H - 18 - botY;
 
                 const grad = ctx.createLinearGradient(p.x, 0, p.x + PIPE_W, 0);
-                grad.addColorStop(0, '#12244d');
-                grad.addColorStop(0.5, '#1d3b7a');
-                grad.addColorStop(1, '#0f1e40');
+                grad.addColorStop(0, '#2e3444');
+                grad.addColorStop(0.5, '#3d4559');
+                grad.addColorStop(1, '#272c3a');
 
                 ctx.fillStyle = grad;
                 ctx.fillRect(p.x, 0, PIPE_W, topH);
                 ctx.fillRect(p.x, botY, PIPE_W, Math.max(0, botH));
 
-                // Glowing cyan firewall caps
-                ctx.fillStyle = '#22d3ee';
+                // Clean cobalt caps
+                ctx.fillStyle = '#3b82f6';
                 ctx.fillRect(p.x - 3, topH - 8, PIPE_W + 6, 8);
                 ctx.fillRect(p.x - 3, botY, PIPE_W + 6, 8);
-
-                ctx.strokeStyle = 'rgba(85, 150, 255, 0.45)';
-                ctx.strokeRect(p.x + 0.5, 0.5, PIPE_W - 1, topH - 8);
-                ctx.strokeRect(p.x + 0.5, botY + 8, PIPE_W - 1, Math.max(0, botH - 8));
             }
 
-            // Floor rail
-            ctx.fillStyle = '#0e1629';
-            ctx.fillRect(0, H - 14, W, 14);
-            ctx.fillStyle = '#367bf0';
-            ctx.fillRect(0, H - 14, W, 2);
+            // Ground rail
+            ctx.fillStyle = '#181a21';
+            ctx.fillRect(0, H - 18, W, 18);
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(0, H - 18, W, 1.5);
 
-            // Particles
+            // Soft trail dots
             for (const pt of s.particles) {
-                ctx.fillStyle = `rgba(34, 211, 238, ${Math.max(0, pt.life * 0.8)})`;
+                ctx.fillStyle = `rgba(147, 197, 253, ${Math.max(0, pt.life * 0.55)})`;
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 2.5 * pt.life, 0, Math.PI * 2);
+                ctx.arc(pt.x, pt.y, 2.3 * pt.life, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // Packet Bird
+            // Bird
             const angle = s.phase === 'ready' ? 0 : Math.max(-0.45, Math.min(0.9, s.vy / 520));
             ctx.save();
             ctx.translate(BIRD_X, s.y);
             ctx.rotate(angle);
 
-            // Outer glow
-            ctx.fillStyle = 'rgba(54, 123, 240, 0.25)';
-            ctx.beginPath();
-            ctx.arc(0, 0, BIRD_R + 5, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Body
-            ctx.fillStyle = '#367bf0';
+            ctx.fillStyle = '#3b82f6';
             ctx.beginPath();
             ctx.arc(0, 0, BIRD_R, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = '#22d3ee';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1.5;
             ctx.stroke();
 
-            // Wing
-            ctx.fillStyle = '#ebf0fa';
+            ctx.fillStyle = '#dbeafe';
             ctx.beginPath();
             ctx.ellipse(-4, 2 - s.flapAnim * 5, 7, 4, -0.25, 0, Math.PI * 2);
             ctx.fill();
 
-            // Visor eye + beak
-            ctx.fillStyle = '#060911';
+            ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.arc(5, -3, 3.2, 0, Math.PI * 2);
+            ctx.arc(5, -3, 3.5, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = '#34d399';
+            ctx.fillStyle = '#111827';
             ctx.beginPath();
-            ctx.arc(6, -3.5, 1.3, 0, Math.PI * 2);
+            ctx.arc(6, -3, 1.7, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = '#f59e0b';
@@ -266,27 +244,27 @@ const FlappyApp = () => {
     }, []);
 
     return (
-        <div className="flex h-full flex-col bg-crust p-4 select-none">
+        <div className="flex h-full flex-col bg-mantle p-4 text-ink select-none">
             <div className="mb-3 flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-signal" />
-                    <span className="font-semibold text-ink">FLAPPY PACKET</span>
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="font-semibold text-ink">Flappy Packet</span>
                     <span className="hidden text-muted sm:inline">· dodge firewall gates</span>
                 </div>
                 <div className="flex items-center gap-4 tabular-nums">
                     <span className="text-muted">
-                        SCORE <strong className="ml-1 text-base text-[#34d399]">{score}</strong>
+                        Score <strong className="ml-1 text-base text-signal">{score}</strong>
                     </span>
                     <span className="inline-flex items-center gap-1 text-muted">
                         <Trophy size={13} weight="fill" className="text-[#f59e0b]" />
-                        BEST <strong className="ml-0.5 text-base text-ink">{best}</strong>
+                        Best <strong className="ml-0.5 text-base text-ink">{best}</strong>
                     </span>
                 </div>
             </div>
 
             <div
                 onPointerDown={resetAndFlap}
-                className="relative flex flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-hairline bg-crust"
+                className="relative flex flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-hairline bg-[#141720]"
             >
                 <canvas
                     ref={canvasRef}
@@ -295,10 +273,9 @@ const FlappyApp = () => {
                 />
 
                 {phase === 'ready' && (
-                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-crust/40 backdrop-blur-[1px]">
-                        <p className="font-mono text-xs text-signal">PACKET READY</p>
-                        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">Flappy Packet</h2>
-                        <p className="mt-1 text-xs text-muted">Click, tap, or press Space to fly through firewall gates</p>
+                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#111215]/50 backdrop-blur-[2px]">
+                        <h2 className="text-2xl font-bold tracking-tight text-ink">Flappy Packet</h2>
+                        <p className="mt-1 text-xs text-muted">Click, tap, or press Space to fly through the gates</p>
                         <span className="os-btn-primary mt-4 text-xs">
                             <Play size={14} weight="fill" /> Start Flight
                         </span>
@@ -306,11 +283,11 @@ const FlappyApp = () => {
                 )}
 
                 {phase === 'over' && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-crust/75 backdrop-blur-sm">
-                        <p className="font-mono text-xs text-[#ff5370]">CONNECTION BLOCKED</p>
-                        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">Firewall Hit</h2>
-                        <p className="mt-2 font-mono text-sm text-muted">
-                            Score <span className="font-bold text-[#34d399]">{score}</span> · Best <span className="font-bold text-ink">{best}</span>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#111215]/75 backdrop-blur-sm">
+                        <p className="text-xs font-semibold text-[#fb7185]">Firewall Hit</p>
+                        <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">Game Over</h2>
+                        <p className="mt-1.5 font-mono text-sm text-muted">
+                            Score <span className="font-bold text-signal">{score}</span> · Best <span className="font-bold text-ink">{best}</span>
                         </p>
                         <button
                             type="button"

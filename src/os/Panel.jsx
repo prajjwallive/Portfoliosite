@@ -24,7 +24,7 @@ export const useClock = () => {
     return now;
 };
 
-// XFCE-style top panel: Applications menu and workspaces left, window title centre, status right
+// Authentic dark smoked-glass OS top menu bar
 const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace, onOpen, onConnect }) => {
     const clock = useClock();
     const [menu, setMenu] = useState(false);
@@ -42,24 +42,24 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
     const launch = (a) => { setMenu(false); onOpen(a.id); };
 
     return (
-        <header className="absolute inset-x-0 top-0 z-[1000] grid h-8 grid-cols-[1fr_auto_1fr] items-center border-b border-hairline bg-mantle/90 px-2 text-[13px] font-medium backdrop-blur-md">
+        <header className="absolute inset-x-0 top-0 z-[1000] grid h-8 grid-cols-[1fr_auto_1fr] items-center border-b border-white/[0.08] bg-[#141519]/82 px-2.5 text-[13px] font-medium text-ink backdrop-blur-2xl">
             <div className="flex items-center gap-2">
                 <div className="relative" ref={menuRef}>
                     <button
                         onClick={() => setMenu((m) => !m)}
                         aria-expanded={menu}
                         aria-haspopup="menu"
-                        className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 font-semibold hover:bg-surface ${menu ? 'bg-surface' : ''}`}
+                        className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 font-semibold hover:bg-white/[0.08] ${menu ? 'bg-white/[0.10]' : ''}`}
                     >
-                        <KaliLogo size={17} className="text-accent" />
+                        <KaliLogo size={16} className="text-accent" />
                         Applications
-                        <CaretDown size={11} weight="bold" aria-hidden />
+                        <CaretDown size={11} weight="bold" className="text-muted" aria-hidden />
                     </button>
                     {menu && (
-                        <ul role="menu" className="absolute left-0 top-8 w-56 rounded-md bg-base p-1.5 shadow-window">
+                        <ul role="menu" className="absolute left-0 top-8 w-56 rounded-xl border border-white/[0.10] bg-[#1d1e23]/96 p-1.5 shadow-window backdrop-blur-2xl">
                             {apps.map((a) => (
                                 <li key={a.id} role="none">
-                                    <button role="menuitem" onClick={() => launch(a)} className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-left hover:bg-surface">
+                                    <button role="menuitem" onClick={() => launch(a)} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-ink hover:bg-white/[0.08]">
                                         <AppIcon app={a} size={22} />
                                         {a.label}
                                     </button>
@@ -75,7 +75,7 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
                             onClick={() => onWorkspace(w)}
                             aria-label={`Workspace ${w}`}
                             aria-current={w === workspace}
-                            className={`h-6 min-w-6 rounded-md px-1.5 tabular-nums ${w === workspace ? 'bg-accent text-crust' : occupied.includes(w) ? 'bg-surface text-ink' : 'text-muted hover:bg-surface'}`}
+                            className={`h-6 min-w-6 rounded-md px-1.5 tabular-nums transition-colors ${w === workspace ? 'bg-accent text-white font-semibold' : occupied.includes(w) ? 'bg-white/[0.10] text-ink' : 'text-muted hover:bg-white/[0.07]'}`}
                         >
                             {w}
                         </button>
@@ -83,25 +83,25 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
                 </nav>
             </div>
 
-            <p className="max-w-[40vw] truncate text-center font-semibold">{activeTitle}</p>
+            <p className="max-w-[40vw] truncate text-center font-semibold text-ink/95">{activeTitle}</p>
 
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex items-center justify-end gap-3 text-ink">
                 {onConnect && (
                     <button
                         type="button"
                         onClick={onConnect}
-                        className="hidden items-center gap-1 rounded-md px-2 py-0.5 text-ink hover:bg-surface lg:inline-flex"
+                        className="hidden items-center gap-1.5 rounded-md px-2 py-0.5 text-ink/90 hover:bg-white/[0.08] lg:inline-flex"
                     >
-                        <ShareNetwork size={14} weight="bold" className="text-signal" aria-hidden /> Connect
+                        <ShareNetwork size={14} weight="bold" className="text-muted" aria-hidden /> Connect
                     </button>
                 )}
-                <span className="hidden items-center gap-1.5 sm:flex">
-                    <span className="h-2 w-2 rounded-full bg-[#34d399]" /> {profile.status}
+                <span className="hidden items-center gap-1.5 text-muted sm:flex">
+                    <span className="h-2 w-2 rounded-full bg-[#22c55e]" /> {profile.status}
                 </span>
-                <WifiHigh size={16} weight="bold" aria-hidden />
-                <SpeakerHigh size={16} weight="bold" aria-hidden />
-                <BatteryFull size={16} weight="bold" aria-hidden />
-                <time className="rounded-md bg-surface px-2 py-0.5 tabular-nums">{clock}</time>
+                <WifiHigh size={15} weight="bold" className="text-muted" aria-hidden />
+                <SpeakerHigh size={15} weight="bold" className="text-muted" aria-hidden />
+                <BatteryFull size={15} weight="bold" className="text-muted" aria-hidden />
+                <time className="rounded-md bg-white/[0.07] px-2 py-0.5 tabular-nums font-medium">{clock}</time>
             </div>
         </header>
     );

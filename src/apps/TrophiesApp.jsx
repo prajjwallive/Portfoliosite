@@ -4,9 +4,9 @@ import { Trophy, Medal, Megaphone } from '@phosphor-icons/react';
 import { wins, organized } from '../data';
 
 const TrophiesApp = () => (
-    <div className="os-scroll h-full p-5 sm:p-6">
+    <div className="os-scroll h-full bg-base p-5 text-ink sm:p-6">
         <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-bold">Honours &amp; awards</h2>
+            <h2 className="text-xl font-bold text-ink">Honours &amp; awards</h2>
             <span className="text-sm text-muted">{wins.length} honours</span>
         </div>
 
@@ -17,38 +17,38 @@ const TrophiesApp = () => (
                 return (
                     <motion.li
                         key={w.event}
-                        initial={{ opacity: 0, y: 16 }}
+                        initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.06 * i, type: 'spring', stiffness: 260, damping: 22 }}
-                        whileHover={{ y: -3 }}
-                        className="group relative overflow-hidden rounded-xl border border-hairline bg-white/[0.05] p-4"
+                        transition={{ delay: 0.04 * i, duration: 0.25 }}
+                        className="rounded-xl border border-hairline bg-[#26272d] p-4"
                     >
-                        {/* Shine sweep on hover */}
-                        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/15 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                         <div className="flex items-center gap-3">
-                            <span className={`app-icon h-11 w-11 ${gold ? 'bg-gradient-to-br from-[#FFD54A] to-[#F2A900]' : 'bg-gradient-to-br from-[#D9DEE6] to-[#9AA4B2]'}`}>
-                                <Icon size={24} weight="fill" />
+                            <span
+                                className="app-icon h-10 w-10 shrink-0"
+                                style={{ backgroundColor: gold ? '#b45309' : '#475569' }}
+                            >
+                                <Icon size={20} weight="fill" />
                             </span>
                             <div>
-                                <p className="text-xs font-bold uppercase tracking-wide text-muted">{w.badge}</p>
-                                <h3 className="font-semibold leading-tight">{w.event}</h3>
+                                <p className="text-xs font-medium text-muted">{w.badge}</p>
+                                <h3 className="font-semibold leading-tight text-ink">{w.event}</h3>
                             </div>
                         </div>
-                        <p className="mt-3 text-sm text-muted leading-relaxed">{w.description}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted">{w.description}</p>
                     </motion.li>
                 );
             })}
         </ul>
 
-        <h2 className="mt-6 text-xl font-bold">Leadership</h2>
+        <h2 className="mt-6 text-xl font-bold text-ink">Leadership</h2>
         <ul className="mt-3 grid gap-2">
             {organized.map((o) => (
-                <li key={o.event} className="flex items-start gap-3 rounded-xl border border-hairline bg-white/[0.04] p-3">
-                    <span className="app-icon h-9 w-9 shrink-0 bg-gradient-to-br from-[#5AC8FA] to-[#0A7CFF]">
-                        <Megaphone size={18} weight="fill" />
+                <li key={o.event} className="flex items-start gap-3 rounded-xl border border-hairline bg-[#26272d] p-3.5">
+                    <span className="app-icon h-9 w-9 shrink-0 bg-accent">
+                        <Megaphone size={17} weight="fill" />
                     </span>
                     <div>
-                        <h3 className="font-semibold">{o.event}</h3>
+                        <h3 className="font-semibold text-ink">{o.event}</h3>
                         <p className="text-sm text-muted">{o.description}</p>
                     </div>
                 </li>

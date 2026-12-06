@@ -12,7 +12,7 @@ import { ConnectFolderIcon, ConnectFolderModal } from './ConnectFolder';
 
 const WORKSPACES = [1, 2, 3, 4, 5];
 
-// Clean single-column right-edge desktop icons; every icon is freely draggable on the canvas
+// Single-column right-edge desktop icons; every icon is freely draggable on the desktop
 const DESKTOP_ITEMS = [
     { kind: 'app', id: 'about' },
     { kind: 'app', id: 'workshops' },
@@ -40,10 +40,10 @@ const DraggableDesktopIcon = ({ constraintsRef, top, label, icon, onActivate }) 
             <button
                 type="button"
                 onClick={() => { if (!draggedRef.current) onActivate(); }}
-                className="group flex w-full flex-col items-center gap-1.5 rounded-xl p-1.5 transition hover:bg-surface/65 focus-visible:bg-surface/75"
+                className="group flex w-full flex-col items-center gap-1.5 rounded-xl p-1.5 transition hover:bg-white/[0.10] focus-visible:bg-white/[0.14]"
             >
                 {icon}
-                <span className="max-w-full truncate rounded-md bg-crust/75 px-1.5 py-0.5 text-center text-[11px] font-semibold text-ink backdrop-blur-sm">
+                <span className="max-w-full truncate rounded-md border border-white/[0.08] bg-black/50 px-2 py-0.5 text-center text-[11px] font-medium text-[#f3f4f6] backdrop-blur-md">
                     {label}
                 </span>
             </button>
@@ -54,7 +54,7 @@ const DraggableDesktopIcon = ({ constraintsRef, top, label, icon, onActivate }) 
 // Cascade new windows and keep them on screen
 const originFor = (app, k) => {
     const x = 96 + (k % 6) * 34;
-    const y = 44 + (k % 6) * 28;
+    const y = 40 + (k % 6) * 26;
     return {
         x: Math.max(8, Math.min(x, window.innerWidth - app.size.w - 16)),
         y: Math.max(8, Math.min(y, window.innerHeight - app.size.h - 24)),
@@ -131,37 +131,37 @@ const Desktop = () => {
             />
 
             <div ref={areaRef} className="absolute inset-x-0 top-8 bottom-0">
-                {/* Wallpaper hero shifted cleanly left of the right-edge icon column (right-40) to avoid overlap at every screen height */}
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
+                {/* Smoked dark-glass desktop identity card, cleanly separated from right-edge icons */}
+                <motion.section
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                    className="pointer-events-none absolute bottom-8 right-40 hidden max-w-md text-right text-ink xl:block 2xl:max-w-lg"
+                    transition={{ delay: 0.2, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute bottom-7 right-40 hidden w-[25.5rem] rounded-2xl border border-white/[0.10] bg-[#16171b]/82 p-5 text-left text-ink shadow-window backdrop-blur-2xl xl:block"
                 >
-                    <p className="inline-flex items-center justify-end gap-2 font-mono text-xs font-medium text-signal">
-                        <KaliLogo size={15} className="text-accent" />
+                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                        <KaliLogo size={14} className="text-accent" />
                         Cybersecurity · Networking · Embedded Systems
                     </p>
-                    <h1 className="mt-2 text-5xl font-extrabold tracking-[-0.04em] leading-[0.96] 2xl:text-6xl">
+                    <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-ink">
                         Prajjwal Adhikari
                     </h1>
-                    <p className="mt-2.5 text-base font-semibold text-ink 2xl:text-lg">
+                    <p className="mt-0.5 text-sm font-medium text-signal">
                         Assistant Lecturer at United Technical College
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">
-                        Available for workshops, orientation &amp; intro sessions, and technical classes.
+                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                        Available for hands-on workshops, college orientation &amp; intro sessions, and technical classes in Cybersecurity, Networking, C, and Embedded IoT.
                     </p>
-                    <div className="pointer-events-auto mt-4 flex justify-end gap-2">
-                        <button onClick={() => setConnectOpen(true)} className="os-btn-plain text-xs">
-                            <ShareNetwork size={15} weight="bold" className="text-signal" /> Connect
-                        </button>
-                        <button onClick={() => openApp('mail')} className="os-btn-primary text-xs">
+                    <div className="mt-4 flex flex-wrap gap-2">
+                        <button onClick={() => openApp('mail')} className="os-btn-primary !py-1.5 text-xs">
                             <EnvelopeSimple size={15} weight="bold" /> Mail for Workshops &amp; Classes
                         </button>
+                        <button onClick={() => setConnectOpen(true)} className="os-btn-plain !py-1.5 text-xs">
+                            <ShareNetwork size={15} weight="bold" className="text-muted" /> Connect
+                        </button>
                     </div>
-                </motion.div>
+                </motion.section>
 
-                {/* Movable desktop icons in a tidy single right-hand column */}
+                {/* Movable desktop icons in a single right-hand column */}
                 {DESKTOP_ITEMS.map((item, idx) => {
                     const top = 16 + idx * 96;
                     if (item.kind === 'connect') {
@@ -190,18 +190,18 @@ const Desktop = () => {
                     );
                 })}
 
-                {/* Draggable Kali fastfetch-style widget */}
+                {/* Draggable smoked-glass system info widget */}
                 <motion.aside
                     drag
                     dragConstraints={areaRef}
                     dragMomentum={false}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.35, type: 'spring', stiffness: 200, damping: 22 }}
-                    className="absolute bottom-6 left-24 hidden w-72 cursor-grab rounded-lg border border-hairline bg-mantle/90 p-4 font-mono text-[12px] leading-relaxed shadow-window backdrop-blur-md active:cursor-grabbing lg:block"
+                    transition={{ delay: 0.3, type: 'spring', stiffness: 220, damping: 24 }}
+                    className="absolute bottom-7 left-24 hidden w-72 cursor-grab rounded-xl border border-white/[0.10] bg-[#16171b]/82 p-4 font-mono text-[12px] leading-relaxed text-ink shadow-window backdrop-blur-2xl active:cursor-grabbing lg:block"
                 >
-                    <p className="flex items-center gap-2 font-bold text-accent">
-                        <KaliLogo size={16} />
+                    <p className="flex items-center gap-2 font-bold text-ink">
+                        <KaliLogo size={15} className="text-accent" />
                         prajjwal@kali
                     </p>
                     <dl className="mt-2 grid grid-cols-[4.2rem_1fr] gap-y-0.5">
@@ -210,8 +210,8 @@ const Desktop = () => {
                         <dt className="text-signal">Field</dt><dd>CyberSec · Net · Embedded</dd>
                         <dt className="text-signal">Hire</dt><dd>Workshops · Intros · Classes</dd>
                     </dl>
-                    <p className="mt-2.5 text-muted">
-                        Drag any desktop icon to rearrange. Try <span className="text-[#34d399]">Flappy Packet</span> or <span className="text-[#34d399]">open game</span> in Terminal.
+                    <p className="mt-2.5 text-[11px] text-muted">
+                        Drag any desktop icon to move it. Try <span className="text-ink">Flappy Packet</span> or open Terminal.
                     </p>
                 </motion.aside>
 

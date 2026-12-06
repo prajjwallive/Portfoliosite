@@ -18,7 +18,7 @@ const TOPICS = [
     { id: 'General', hint: "Hi Prajjwal, I'd love to connect about..." },
 ];
 
-// Contact & booking window: Formspree if VITE_FORMSPREE_ENDPOINT is set, mailto if profile.email is set, plus direct social links
+// Native dark-graphite contact & workshop booking compose window
 const MailApp = () => {
     const [topic, setTopic] = useState(TOPICS[0]);
     const [name, setName] = useState('');
@@ -87,9 +87,9 @@ const MailApp = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col">
+        <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col bg-base text-ink">
             <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
-                <p className="text-sm font-semibold">Hire or Message Prajjwal</p>
+                <p className="text-sm font-semibold text-ink">Hire or Message Prajjwal</p>
                 <button type="submit" disabled={loading} className="os-btn-primary !py-1.5 disabled:opacity-60">
                     <PaperPlaneTilt size={16} weight="fill" />
                     {loading ? 'Sending...' : 'Send'}
@@ -104,7 +104,7 @@ const MailApp = () => {
                             key={t.id}
                             type="button"
                             onClick={() => setTopic(t)}
-                            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${topic.id === t.id ? 'bg-accent text-white' : 'bg-surface text-muted hover:text-ink'}`}
+                            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${topic.id === t.id ? 'bg-accent text-white' : 'bg-surface text-muted hover:bg-[#353740] hover:text-ink'}`}
                         >
                             {t.id}
                         </button>
@@ -112,7 +112,7 @@ const MailApp = () => {
                 </div>
                 <div className="flex items-center gap-2 border-b border-hairline py-2">
                     <span className="w-16 text-sm text-muted">To:</span>
-                    <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-sm font-medium text-accent">{profile.name}</span>
+                    <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-sm font-medium text-signal">{profile.name}</span>
                     {profile.email && (
                         <button type="button" onClick={copyEmail} className="ml-auto inline-flex items-center gap-1 text-xs text-muted hover:text-ink" aria-live="polite">
                             {copied ? <><Check size={14} weight="bold" /> Copied</> : <><Copy size={14} weight="bold" /> {profile.email}</>}
@@ -145,28 +145,28 @@ const MailApp = () => {
                 <input id="botField" name="botField" value={botField} onChange={(e) => setBotField(e.target.value)} />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-mantle/60 px-4 py-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-mantle px-4 py-2 text-xs">
                 <span className="text-muted">Connect directly:</span>
-                <div className="flex flex-wrap items-center gap-2">
-                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
-                        <LinkedinLogo size={14} weight="fill" className="text-[#38bdf8]" /> LinkedIn
+                <div className="flex flex-wrap items-center gap-1.5">
+                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-2 py-1 font-medium text-ink hover:bg-[#353740]">
+                        <LinkedinLogo size={14} weight="fill" className="text-[#60a5fa]" /> LinkedIn
                     </a>
-                    <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                    <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-2 py-1 font-medium text-ink hover:bg-[#353740]">
                         <FacebookLogo size={14} weight="fill" className="text-[#60a5fa]" /> Facebook
                     </a>
-                    <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                    <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-2 py-1 font-medium text-ink hover:bg-[#353740]">
                         <InstagramLogo size={14} weight="fill" className="text-[#f472b6]" /> Instagram
                     </a>
-                    <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                    <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-hairline bg-surface px-2 py-1 font-medium text-ink hover:bg-[#353740]">
                         <GithubLogo size={14} weight="fill" /> GitHub
                     </a>
                 </div>
             </div>
 
-            <div aria-live="polite" className="min-h-[2.5rem] border-t border-hairline px-4 py-2 text-sm">
+            <div aria-live="polite" className="min-h-[2.5rem] border-t border-hairline bg-base px-4 py-2 text-sm">
                 <AnimatePresence mode="wait">
                     {status === 'success' && (
-                        <motion.p key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#34d399]">
+                        <motion.p key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#4ade80]">
                             Message sent. I'll get back to you soon.
                         </motion.p>
                     )}
@@ -176,7 +176,7 @@ const MailApp = () => {
                         </motion.p>
                     )}
                     {status === 'error' && (
-                        <motion.p key="err" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#ff5370]">
+                        <motion.p key="err" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#fb7185]">
                             Fill in your name, email, and message, or connect directly on LinkedIn / Facebook / Instagram above.
                         </motion.p>
                     )}

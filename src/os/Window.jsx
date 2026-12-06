@@ -3,21 +3,20 @@ import { motion, useDragControls, useMotionValue, useReducedMotion } from 'frame
 
 const spring = { type: 'spring', stiffness: 380, damping: 32 };
 
-// Adwaita-style round header-bar button with a 24px hit area
+// Subtle native dark-OS header control button
 const HeaderButton = ({ label, glyph, onClick, danger }) => (
     <button
         type="button"
         onClick={(e) => { e.stopPropagation(); onClick(); }}
         aria-label={label}
         title={label}
-        className={`grid h-6 w-6 place-items-center rounded-md bg-surface text-[13px] font-bold leading-none text-ink ${danger ? 'hover:bg-[#ff5370] hover:text-crust' : 'hover:bg-[#343950]'}`}
+        className={`grid h-6 w-6 place-items-center rounded-md bg-white/[0.07] text-[13px] font-bold leading-none text-ink/90 transition-colors ${danger ? 'hover:bg-[#e11d48] hover:text-white' : 'hover:bg-white/[0.15]'}`}
     >
         {glyph}
     </button>
 );
 
-// A draggable, focusable app window with traffic-light controls.
-// Outer element handles drag + open/close; inner handles minimize.
+// Authentic dark-graphite OS window with subtle top-edge sheen and realistic layered shadow
 const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFocus, onClose, onMinimize, openApp }) => {
     const controls = useDragControls();
     const reduce = useReducedMotion();
@@ -33,7 +32,7 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
     };
 
     const frame = maximized
-        ? { left: 72, top: 8, width: 'calc(100% - 80px)', height: 'calc(100% - 16px)' }
+        ? { left: 74, top: 8, width: 'calc(100% - 84px)', height: 'calc(100% - 16px)' }
         : { left: origin.x, top: origin.y, width: app.size.w, height: app.size.h };
 
     return (
@@ -45,10 +44,10 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
             dragConstraints={constraintsRef}
             dragElastic={0.05}
             onPointerDown={onFocus}
-            style={{ x, y, zIndex, ...frame, maxWidth: 'calc(100% - 80px)', maxHeight: 'calc(100% - 16px)' }}
-            initial={reduce ? false : { opacity: 0, scale: 0.88 }}
+            style={{ x, y, zIndex, ...frame, maxWidth: 'calc(100% - 84px)', maxHeight: 'calc(100% - 16px)' }}
+            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.88, transition: { duration: 0.16 } }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, transition: { duration: 0.14 } }}
             transition={spring}
             className="absolute transition-[width,height,left,top] duration-300 ease-out"
             role="dialog"
@@ -58,15 +57,14 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
                 animate={minimized ? { opacity: 0, scale: 0.2, x: -400 } : { opacity: 1, scale: 1, x: 0 }}
                 transition={reduce ? { duration: 0 } : spring}
                 style={{ pointerEvents: minimized ? 'none' : 'auto', transformOrigin: 'left center' }}
-                className={`flex h-full flex-col overflow-hidden rounded-lg border border-hairline bg-base/95 shadow-window backdrop-blur-md ${focused ? '' : 'opacity-95'}`}
+                className={`flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.10] bg-base/96 shadow-window backdrop-blur-2xl ${focused ? '' : 'opacity-92'}`}
             >
-                {/* Header bar: drag handle, title left, controls right */}
                 <div
                     onPointerDown={(e) => { onFocus(); if (!maximized) controls.start(e); }}
                     onDoubleClick={toggleMax}
-                    className={`flex h-10 shrink-0 cursor-grab items-center justify-between px-3 active:cursor-grabbing select-none touch-none ${focused ? 'bg-mantle' : 'bg-crust'}`}
+                    className={`flex h-10 shrink-0 cursor-grab items-center justify-between border-b border-white/[0.07] px-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] active:cursor-grabbing select-none touch-none ${focused ? 'bg-[#25262b]' : 'bg-[#1b1c20]'}`}
                 >
-                    <p className={`truncate text-[13px] font-bold ${focused ? 'text-ink' : 'text-muted'}`}>{app.title}</p>
+                    <p className={`truncate text-[13px] font-semibold ${focused ? 'text-ink' : 'text-muted'}`}>{app.title}</p>
                     <div className="flex items-center gap-1.5" onPointerDown={(e) => e.stopPropagation()}>
                         <HeaderButton label="Minimize" glyph="−" onClick={onMinimize} />
                         <HeaderButton label="Maximize" glyph={maximized ? '❐' : '□'} onClick={toggleMax} />
@@ -74,7 +72,7 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
                     </div>
                 </div>
 
-                <div className="min-h-0 flex-1">
+                <div className="min-h-0 flex-1 bg-base">
                     <Content openApp={openApp} />
                 </div>
             </motion.div>

@@ -19,24 +19,24 @@ const specs = [
     { label: 'Club', value: profile.club },
 ];
 
-// System-info profile window with Kali emblem, bio, hire callout, and social links
+// Native dark-graphite system profile window
 const AboutApp = ({ openApp }) => (
-    <div className="os-scroll h-full p-6 sm:p-8">
+    <div className="os-scroll h-full bg-base p-6 text-ink sm:p-8">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-7">
             <div
                 aria-hidden="true"
-                className="relative grid h-32 w-32 shrink-0 place-items-center rounded-2xl border border-accent/35 bg-mantle text-4xl font-black text-ink shadow-window"
+                className="relative grid h-28 w-28 shrink-0 place-items-center rounded-2xl border border-hairline bg-mantle text-3xl font-extrabold text-ink"
             >
-                <KaliLogo size={96} className="absolute text-accent/15" />
-                <span className="relative tracking-tight text-accent">{profile.initials}</span>
+                <KaliLogo size={84} className="absolute text-white/[0.06]" />
+                <span className="relative tracking-tight text-signal">{profile.initials}</span>
             </div>
             <div className="text-center sm:text-left">
-                <h1 className="text-3xl font-bold tracking-tight">{profile.name}</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{profile.name}</h1>
                 <p className="mt-0.5 text-sm font-medium text-signal">{profile.role}</p>
                 <dl className="mt-4 grid gap-1.5 text-sm">
                     {specs.map((s) => (
                         <div key={s.label} className="grid grid-cols-[5.5rem_1fr] gap-3 text-left">
-                            <dt className="font-semibold text-right sm:text-left">{s.label}</dt>
+                            <dt className="font-semibold text-ink/90 text-right sm:text-left">{s.label}</dt>
                             <dd className="text-muted">{s.value}</dd>
                         </div>
                     ))}
@@ -44,12 +44,11 @@ const AboutApp = ({ openApp }) => (
             </div>
         </div>
 
-        <div className="mt-6 grid gap-3 text-[15px] leading-relaxed text-ink/95">
+        <div className="mt-6 grid gap-3 text-[15px] leading-relaxed text-ink/90">
             {profile.bio.map((p) => <p key={p}>{p}</p>)}
         </div>
 
-        {/* Hireable workshops, orientation sessions, and classes callout */}
-        <div className="mt-5 flex flex-col justify-between gap-3 rounded-lg border border-accent/25 bg-mantle/90 p-4 sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col justify-between gap-3 rounded-xl border border-hairline bg-[#26272d] p-4 sm:flex-row sm:items-center">
             <div>
                 <p className="text-sm font-semibold text-ink">Available for Workshops, Orientations &amp; Classes</p>
                 <p className="text-xs text-muted">Cybersecurity, Networking, Embedded Systems (ESP32/LoRa) &amp; C Programming.</p>
@@ -73,7 +72,7 @@ const AboutApp = ({ openApp }) => (
             </a>
             {profile.linkedin && (
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="os-btn-plain">
-                    <LinkedinLogo size={16} weight="fill" className="text-[#38bdf8]" /> LinkedIn
+                    <LinkedinLogo size={16} weight="fill" className="text-[#60a5fa]" /> LinkedIn
                 </a>
             )}
             {profile.facebook && (
