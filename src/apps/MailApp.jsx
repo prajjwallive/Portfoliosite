@@ -1,10 +1,26 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PaperPlaneTilt, Copy, Check } from '@phosphor-icons/react';
+import {
+    PaperPlaneTilt,
+    Copy,
+    Check,
+    LinkedinLogo,
+    FacebookLogo,
+    InstagramLogo,
+    GithubLogo,
+} from '@phosphor-icons/react';
 import { profile } from '../data';
 
-// Contact window: Formspree if VITE_FORMSPREE_ENDPOINT is set, otherwise mailto
+const TOPICS = [
+    { id: 'Workshop', hint: 'Tell me the workshop topic (Cybersecurity, Networking, ESP32/LoRa, or C), audience size, and preferred date...' },
+    { id: 'Orientation / Intro Session', hint: 'Share your college or tech club details, target semester/cohort, and preferred schedule...' },
+    { id: 'Class / Training', hint: 'Let me know the subject (Network & Cyber Security, C Programming, Embedded Systems), duration, and format...' },
+    { id: 'General', hint: "Hi Prajjwal, I'd love to connect about..." },
+];
+
+// Contact & booking window: Formspree if VITE_FORMSPREE_ENDPOINT is set, mailto if profile.email is set, plus direct social links
 const MailApp = () => {
+    const [topic, setTopic] = useState(TOPICS[0]);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
@@ -13,7 +29,6 @@ const MailApp = () => {
     const [loading, setLoading] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    // Use Vite env var for Formspree endpoint (set VITE_FORMSPREE_ENDPOINT)
     const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';
 
     const handleSubmit = async (e) => {
@@ -29,17 +44,16 @@ const MailApp = () => {
 
         try {
             let res;
+            const subject = `[${topic.id}] Inquiry from ${name}`;
 
             if (FORMSPREE_ENDPOINT) {
-                // Send to Formspree
                 res = await fetch(FORMSPREE_ENDPOINT, {
                     method: 'POST',
-                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, message, _subject: `Portfolio message from ${name}`, botField }),
+                    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, topic: topic.id, message, _subject: subject, botField }),
                 });
             } else if (profile.email) {
-                // No form service configured: hand the message to the visitor's mail app
-                const href = `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
+                const href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Topic: ${topic.id}\n\n${message}\n\n${name} (${email})`)}`;
                 window.location.href = href;
                 res = { ok: true };
             } else {
@@ -52,7 +66,7 @@ const MailApp = () => {
             } else {
                 const data = res ? await res.json().catch(() => ({})) : {};
                 console.error('Form error', data);
-                setStatus('error');
+                setStatus('no-backend');
             }
         } catch (err) {
             console.error(err);
@@ -75,7 +89,7 @@ const MailApp = () => {
     return (
         <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
-                <p className="text-sm font-semibold">New Message</p>
+                <p className="text-sm font-semibold">Hire or Message Prajjwal</p>
                 <button type="submit" disabled={loading} className="os-btn-primary !py-1.5 disabled:opacity-60">
                     <PaperPlaneTilt size={16} weight="fill" />
                     {loading ? 'Sending...' : 'Send'}
@@ -83,9 +97,22 @@ const MailApp = () => {
             </div>
 
             <div className="px-4 text-[15px]">
-                <div className="flex items-center gap-2 border-b border-hairline py-2.5">
-                    <span className="w-16 text-muted">To:</span>
-                    <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-accent font-medium">{profile.name}</span>
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-hairline py-2.5">
+                    <span className="mr-1 text-xs font-semibold text-muted">Inquiry:</span>
+                    {TOPICS.map((t) => (
+                        <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setTopic(t)}
+                            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${topic.id === t.id ? 'bg-accent text-white' : 'bg-surface text-muted hover:text-ink'}`}
+                        >
+                            {t.id}
+                        </button>
+                    ))}
+                </div>
+                <div className="flex items-center gap-2 border-b border-hairline py-2">
+                    <span className="w-16 text-sm text-muted">To:</span>
+                    <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-sm font-medium text-accent">{profile.name}</span>
                     {profile.email && (
                         <button type="button" onClick={copyEmail} className="ml-auto inline-flex items-center gap-1 text-xs text-muted hover:text-ink" aria-live="polite">
                             {copied ? <><Check size={14} weight="bold" /> Copied</> : <><Copy size={14} weight="bold" /> {profile.email}</>}
@@ -93,12 +120,12 @@ const MailApp = () => {
                     )}
                 </div>
                 <label className="flex items-center gap-2 border-b border-hairline">
-                    <span className="w-16 text-muted">Name:</span>
-                    <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} required className="os-field" placeholder="Your name" />
+                    <span className="w-16 text-sm text-muted">Name:</span>
+                    <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} required className="os-field" placeholder="Your name or organization" />
                 </label>
                 <label className="flex items-center gap-2 border-b border-hairline">
-                    <span className="w-16 text-muted">From:</span>
-                    <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="os-field" placeholder="you@company.com" />
+                    <span className="w-16 text-sm text-muted">From:</span>
+                    <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="os-field" placeholder="you@college.edu or company.com" />
                 </label>
             </div>
 
@@ -108,8 +135,8 @@ const MailApp = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
-                className="os-field flex-1 min-h-[10rem] resize-none px-4 py-3 leading-relaxed"
-                placeholder="Hi Prajjwal, I'd love to talk about..."
+                className="os-field flex-1 min-h-[8.5rem] resize-none px-4 py-3 leading-relaxed"
+                placeholder={topic.hint}
             ></textarea>
 
             {/* Honeypot field for bots (visually hidden) */}
@@ -118,19 +145,42 @@ const MailApp = () => {
                 <input id="botField" name="botField" value={botField} onChange={(e) => setBotField(e.target.value)} />
             </div>
 
-            <div aria-live="polite" className="min-h-[2.75rem] border-t border-hairline px-4 py-2.5 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-mantle/60 px-4 py-2 text-xs">
+                <span className="text-muted">Connect directly:</span>
+                <div className="flex flex-wrap items-center gap-2">
+                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                        <LinkedinLogo size={14} weight="fill" className="text-[#38bdf8]" /> LinkedIn
+                    </a>
+                    <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                        <FacebookLogo size={14} weight="fill" className="text-[#60a5fa]" /> Facebook
+                    </a>
+                    <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                        <InstagramLogo size={14} weight="fill" className="text-[#f472b6]" /> Instagram
+                    </a>
+                    <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-medium text-ink hover:bg-[#2a3654]">
+                        <GithubLogo size={14} weight="fill" /> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div aria-live="polite" className="min-h-[2.5rem] border-t border-hairline px-4 py-2 text-sm">
                 <AnimatePresence mode="wait">
                     {status === 'success' && (
-                        <motion.p key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#32D74B]">
+                        <motion.p key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#34d399]">
                             Message sent. I'll get back to you soon.
                         </motion.p>
                     )}
-                    {status === 'error' && (
-                        <motion.p key="err" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#FF6961]">
-                            Couldn't send. Fill in every field, or email me directly.
+                    {status === 'no-backend' && (
+                        <motion.p key="nobackend" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-signal">
+                            Direct form delivery is not configured yet — message me directly on LinkedIn, Facebook, or Instagram above.
                         </motion.p>
                     )}
-                    {!status && <p className="text-muted">Usually replies within a day.</p>}
+                    {status === 'error' && (
+                        <motion.p key="err" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[#ff5370]">
+                            Fill in your name, email, and message, or connect directly on LinkedIn / Facebook / Instagram above.
+                        </motion.p>
+                    )}
+                    {!status && <p className="text-xs text-muted">Available for workshops, orientation sessions, and classes.</p>}
                 </AnimatePresence>
             </div>
         </form>

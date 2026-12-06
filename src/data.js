@@ -4,21 +4,56 @@
 export const profile = {
     name: 'Prajjwal Adhikari',
     initials: 'PA',
-    role: 'Computer Engineer',
+    role: 'Assistant Lecturer · United Technical College',
     email: '',
     github: 'https://github.com/prajjwallive',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/prajjwal-adhikari-344993167/',
+    facebook: 'https://www.facebook.com/prajjwaladk/',
+    instagram: 'https://www.instagram.com/prajjwal_live/',
     resume: '',
     location: 'Chitwan, Nepal',
     education: 'B.E. Computer Engineering, Pokhara University',
     club: 'United Tech Club (President 2024-25)',
-    focus: 'IoT, LoRa, Embedded Systems, Network Security',
-    status: 'Assistant Lecturer',
+    focus: 'Cybersecurity, Networking & Embedded Systems',
+    status: 'Assistant Lecturer · UTEC',
     bio: [
-        "I'm a Computer Engineering graduate from Pokhara University who works where hardware meets software: ESP32 firmware, LoRa radios and the web apps and tools that sit on top of them.",
-        "I spent a year as an IoT Engineer at Infiniti Tech Labs, and now I teach Network & Cyber Security and C Programming as an Assistant Lecturer at United Technical College. I led United Tech Club as President and have helped run national hackathons.",
+        "I'm an Assistant Lecturer at United Technical College and a Computer Engineering graduate from Pokhara University, working across cybersecurity, computer networks, and embedded IoT systems — from Kali Linux security labs to ESP32 firmware and LoRa radios.",
+        "After a year building hardware products as an IoT Engineer at Infiniti Tech Labs, I now teach Network & Cyber Security and C Programming. I am also available to lead hands-on workshops, college orientation & intro sessions, and technical classes.",
     ],
 };
+
+// Social links shared across desktop icons, mobile screen, About, Contact, and Terminal
+export const socials = [
+    { id: 'github', label: 'GitHub', handle: '@prajjwallive', href: profile.github, color: '#2b3347' },
+    { id: 'linkedin', label: 'LinkedIn', handle: 'prajjwal-adhikari', href: profile.linkedin, color: '#0a66c2' },
+    { id: 'facebook', label: 'Facebook', handle: 'prajjwaladk', href: profile.facebook, color: '#1877f2' },
+    { id: 'instagram', label: 'Instagram', handle: '@prajjwal_live', href: profile.instagram, color: '#e1306c' },
+];
+
+// Services and teaching engagements available for hire
+export const offerings = [
+    {
+        id: 'workshops',
+        title: 'Hands-on Workshops',
+        tag: 'Labs & Bootcamps',
+        summary: 'Practical, lab-driven workshops where participants build real hardware or run live security exercises instead of watching slides.',
+        topics: ['Cybersecurity & Kali Linux', 'Network Analysis & Defense', 'ESP32, LoRa & Embedded IoT', 'C Programming Foundations'],
+    },
+    {
+        id: 'orientations',
+        title: 'Orientation & Intro Sessions',
+        tag: 'Colleges & Tech Clubs',
+        summary: 'Clear, engaging orientation and introductory talks for incoming engineering students, clubs, and hackathon participants.',
+        topics: ['Getting Started in Cybersecurity', 'Computer Engineering Roadmaps', 'IoT & Hardware Prototyping 101', 'Hackathon & Project Prep'],
+    },
+    {
+        id: 'classes',
+        title: 'Classes & Technical Training',
+        tag: 'Academic & Cohort Courses',
+        summary: 'Structured guest lectures, semester courses, and focused technical training for institutions and student cohorts.',
+        topics: ['Network & Cyber Security', 'C Programming & Problem Solving', 'Embedded Systems & Microcontrollers', 'Packet Tracer & Network Labs'],
+    },
+];
 
 export const projects = [
     {

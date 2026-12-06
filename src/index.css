@@ -30,11 +30,11 @@
 
 @layer components {
   .glass {
-    @apply bg-base;
+    @apply bg-base/90 backdrop-blur-md;
   }
 
   .app-icon {
-    @apply grid place-items-center rounded-[28%] text-crust;
+    @apply grid place-items-center rounded-[26%] text-white shadow-icon ring-1 ring-white/15;
   }
 
   .os-btn {
@@ -42,11 +42,11 @@
   }
 
   .os-btn-primary {
-    @apply os-btn bg-accent text-crust hover:bg-[#7aa9ff];
+    @apply os-btn bg-accent text-white hover:bg-[#5596ff];
   }
 
   .os-btn-plain {
-    @apply os-btn bg-surface hover:bg-[#343950];
+    @apply os-btn bg-surface text-ink hover:bg-[#2a3654];
   }
 
   .os-field {
@@ -56,6 +56,7 @@
   .os-scroll {
     @apply overflow-y-auto;
     scrollbar-width: thin;
+    scrollbar-color: rgba(85, 150, 255, 0.35) transparent;
   }
 }
 

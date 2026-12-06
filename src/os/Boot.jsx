@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import KaliLogo from './KaliLogo';
 
 const log = [
     'Reached target Basic System',
-    'Mounted /home/prajjwal/projects',
-    'Started LoRa Gateway Daemon (lora-gw)',
-    'Started Honours Cabinet',
-    'Started Display Manager (lightdm)',
+    'Mounted /home/prajjwal/cyber-embedded-lab',
+    'Started Network Security & Packet Monitor (netsec)',
+    'Started LoRa & ESP32 Telemetry Daemon (lora-gw)',
+    'Loaded UTEC Teaching & Workshops Profile',
     'Reached target Graphical Interface',
 ];
 
@@ -33,7 +34,10 @@ const Boot = ({ onDone }) => {
         >
             {phase === 'grub' ? (
                 <div className="mx-auto mt-10 max-w-xl">
-                    <p className="text-center text-muted">GNU GRUB  version 2.12</p>
+                    <div className="mb-3 flex items-center justify-center gap-2 text-accent">
+                        <KaliLogo size={24} />
+                        <p className="text-muted">GNU GRUB  version 2.12</p>
+                    </div>
                     <ul className="mt-4 bg-base p-3">
                         <li className="bg-accent px-2 text-crust">*Kali GNU/Linux</li>
                         <li className="px-2">Advanced options for Kali GNU/Linux</li>

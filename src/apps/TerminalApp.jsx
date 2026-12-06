@@ -1,23 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { profile, projects, wins, experiences, skillGroups } from '../data';
+import { profile, projects, wins, experiences, skillGroups, offerings } from '../data';
 
 const TOP = '┌──(guest㉿kali)-[~]';
 const BOTTOM = '└─$';
 
-const commands = ['help', 'whoami', 'about', 'projects', 'project', 'wins', 'experience', 'skills', 'contact', 'nmap', 'resume', 'github', 'linkedin', 'open', 'date', 'echo', 'clear', 'sudo'];
-const apps = ['about', 'projects', 'trophies', 'experience', 'skills', 'mail'];
+const commands = ['help', 'whoami', 'about', 'workshops', 'hire', 'projects', 'project', 'wins', 'experience', 'skills', 'contact', 'nmap', 'resume', 'github', 'linkedin', 'facebook', 'instagram', 'open', 'date', 'echo', 'clear', 'sudo'];
+const apps = ['about', 'workshops', 'projects', 'trophies', 'experience', 'skills', 'game', 'mail'];
 
 const help = [
     ['whoami', 'who is this guy'],
     ['about', 'short bio'],
+    ['workshops', 'workshops, orientations & classes'],
     ['projects', 'list projects'],
     ['project <n>', 'details for project n'],
     ['wins', 'honours and awards'],
     ['experience', 'work history'],
     ['skills', 'toolkit'],
-    ['contact', 'ways to reach me'],
+    ['contact', 'social links & booking'],
     ['nmap', 'scan my open ports (skills)'],
-    ['resume', 'open the CV'],
     ['open <app>', `open a window (${apps.join(', ')})`],
     ['clear', 'clear the screen'],
 ];
@@ -48,10 +48,19 @@ const TerminalApp = ({ openApp }) => {
                 help.forEach(([c, d]) => say(`  ${c.padEnd(14)} ${d}`));
                 break;
             case 'whoami':
-                say(`${profile.name}, ${profile.role.toLowerCase()} from ${profile.location}.`, 'hi');
+                say(`${profile.name} — ${profile.role} (${profile.focus})`, 'hi');
                 break;
             case 'about':
                 profile.bio.forEach((p) => say(p));
+                break;
+            case 'workshops':
+            case 'hire':
+                say('Available for hire:', 'hi');
+                offerings.forEach((o) => {
+                    say(`  * ${o.title} [${o.tag}]`, 'hi');
+                    say(`    ${o.topics.join(', ')}`);
+                });
+                say('Run "open workshops" or "open mail" to book a session.', 'dim');
                 break;
             case 'projects':
                 projects.forEach((p, i) => say(`  ${String(i + 1).padStart(2)}  ${p.title.padEnd(32)} [${p.category}]`));
@@ -85,15 +94,25 @@ const TerminalApp = ({ openApp }) => {
                 say(`Nmap done: 1 host up, ${skillGroups.length} open ports.`, 'dim');
                 break;
             case 'contact':
-                if (profile.email) say(`email     ${profile.email}`);
-                say(`github    ${profile.github}`, 'link');
-                if (profile.linkedin) say(`linkedin  ${profile.linkedin}`, 'link');
-                say('Or run "open mail" to write me a message.', 'dim');
+                if (profile.email) say(`email      ${profile.email}`);
+                say(`github     ${profile.github}`, 'link');
+                if (profile.linkedin) say(`linkedin   ${profile.linkedin}`, 'link');
+                if (profile.facebook) say(`facebook   ${profile.facebook}`, 'link');
+                if (profile.instagram) say(`instagram  ${profile.instagram}`, 'link');
+                say('Run "open mail", "open workshops", or type github/linkedin/facebook/instagram.', 'dim');
                 break;
             case 'resume':
             case 'github':
-            case 'linkedin': {
-                const url = { resume: profile.resume, github: profile.github, linkedin: profile.linkedin }[cmd.toLowerCase()];
+            case 'linkedin':
+            case 'facebook':
+            case 'instagram': {
+                const url = {
+                    resume: profile.resume,
+                    github: profile.github,
+                    linkedin: profile.linkedin,
+                    facebook: profile.facebook,
+                    instagram: profile.instagram,
+                }[cmd.toLowerCase()];
                 if (!url) { say(`${cmd}: not available yet.`, 'err'); break; }
                 window.open(url, '_blank', 'noopener');
                 say(`Opening ${cmd}...`, 'dim');

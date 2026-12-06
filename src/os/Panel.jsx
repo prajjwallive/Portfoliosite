@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { WifiHigh, SpeakerHigh, BatteryFull, Hexagon, CaretDown } from '@phosphor-icons/react';
+import { WifiHigh, SpeakerHigh, BatteryFull, CaretDown, ShareNetwork } from '@phosphor-icons/react';
 import { profile } from '../data';
 import AppIcon from './AppIcon';
+import KaliLogo from './KaliLogo';
 
 // Nepal time, refreshed every 15 seconds
 export const useClock = () => {
@@ -24,7 +25,7 @@ export const useClock = () => {
 };
 
 // XFCE-style top panel: Applications menu and workspaces left, window title centre, status right
-const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace, onOpen }) => {
+const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace, onOpen, onConnect }) => {
     const clock = useClock();
     const [menu, setMenu] = useState(false);
     const menuRef = useRef(null);
@@ -41,7 +42,7 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
     const launch = (a) => { setMenu(false); onOpen(a.id); };
 
     return (
-        <header className="absolute inset-x-0 top-0 z-[1000] grid h-8 grid-cols-[1fr_auto_1fr] items-center bg-mantle px-2 text-[13px] font-medium">
+        <header className="absolute inset-x-0 top-0 z-[1000] grid h-8 grid-cols-[1fr_auto_1fr] items-center border-b border-hairline bg-mantle/90 px-2 text-[13px] font-medium backdrop-blur-md">
             <div className="flex items-center gap-2">
                 <div className="relative" ref={menuRef}>
                     <button
@@ -50,7 +51,7 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
                         aria-haspopup="menu"
                         className={`flex items-center gap-1.5 rounded-md px-2 py-0.5 font-semibold hover:bg-surface ${menu ? 'bg-surface' : ''}`}
                     >
-                        <Hexagon size={16} weight="fill" className="text-accent" aria-hidden />
+                        <KaliLogo size={17} className="text-accent" />
                         Applications
                         <CaretDown size={11} weight="bold" aria-hidden />
                     </button>
@@ -85,10 +86,17 @@ const Panel = ({ apps, activeTitle, workspace, workspaces, occupied, onWorkspace
             <p className="max-w-[40vw] truncate text-center font-semibold">{activeTitle}</p>
 
             <div className="flex items-center justify-end gap-3">
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hidden rounded-md px-1.5 py-0.5 text-muted hover:bg-surface hover:text-ink lg:block">GitHub</a>
-                {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hidden rounded-md px-1.5 py-0.5 text-muted hover:bg-surface hover:text-ink lg:block">LinkedIn</a>}
+                {onConnect && (
+                    <button
+                        type="button"
+                        onClick={onConnect}
+                        className="hidden items-center gap-1 rounded-md px-2 py-0.5 text-ink hover:bg-surface lg:inline-flex"
+                    >
+                        <ShareNetwork size={14} weight="bold" className="text-signal" aria-hidden /> Connect
+                    </button>
+                )}
                 <span className="hidden items-center gap-1.5 sm:flex">
-                    <span className="h-2 w-2 rounded-full bg-[#4ade80]" /> {profile.status}
+                    <span className="h-2 w-2 rounded-full bg-[#34d399]" /> {profile.status}
                 </span>
                 <WifiHigh size={16} weight="bold" aria-hidden />
                 <SpeakerHigh size={16} weight="bold" aria-hidden />

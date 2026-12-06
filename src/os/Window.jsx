@@ -58,7 +58,7 @@ const Window = ({ app, zIndex, focused, minimized, origin, constraintsRef, onFoc
                 animate={minimized ? { opacity: 0, scale: 0.2, x: -400 } : { opacity: 1, scale: 1, x: 0 }}
                 transition={reduce ? { duration: 0 } : spring}
                 style={{ pointerEvents: minimized ? 'none' : 'auto', transformOrigin: 'left center' }}
-                className={`flex h-full flex-col overflow-hidden rounded-md bg-base shadow-window ${focused ? '' : 'opacity-95'}`}
+                className={`flex h-full flex-col overflow-hidden rounded-lg border border-hairline bg-base/95 shadow-window backdrop-blur-md ${focused ? '' : 'opacity-95'}`}
             >
                 {/* Header bar: drag handle, title left, controls right */}
                 <div
