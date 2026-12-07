@@ -18,6 +18,7 @@ const DESKTOP_ITEMS = [
     { kind: 'app', id: 'workshops' },
     { kind: 'connect', id: 'connect', label: 'Connect' },
     { kind: 'app', id: 'game' },
+    { kind: 'app', id: 'snake' },
     { kind: 'app', id: 'projects' },
 ];
 

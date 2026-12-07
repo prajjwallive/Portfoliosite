@@ -5,7 +5,7 @@ const TOP = '┌──(guest㉿kali)-[~]';
 const BOTTOM = '└─$';
 
 const commands = ['help', 'whoami', 'about', 'workshops', 'hire', 'projects', 'project', 'wins', 'experience', 'skills', 'contact', 'nmap', 'resume', 'github', 'linkedin', 'facebook', 'instagram', 'open', 'date', 'echo', 'clear', 'sudo'];
-const apps = ['about', 'workshops', 'projects', 'trophies', 'experience', 'skills', 'game', 'mail'];
+const apps = ['about', 'workshops', 'projects', 'trophies', 'experience', 'skills', 'game', 'snake', 'mail'];
 
 const help = [
     ['whoami', 'who is this guy'],

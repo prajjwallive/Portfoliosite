@@ -1,4 +1,4 @@
-import { User, FolderSimple, Trophy, NotePencil, GearSix, EnvelopeSimple, TerminalWindow, FilePdf, ChalkboardTeacher, GameController } from '@phosphor-icons/react';
+import { User, FolderSimple, Trophy, NotePencil, GearSix, EnvelopeSimple, TerminalWindow, FilePdf, ChalkboardTeacher, GameController, Path } from '@phosphor-icons/react';
 import AboutApp from '../apps/AboutApp';
 import ProjectsApp from '../apps/ProjectsApp';
 import TrophiesApp from '../apps/TrophiesApp';
@@ -6,6 +6,7 @@ import ExperienceApp from '../apps/ExperienceApp';
 import SkillsApp from '../apps/SkillsApp';
 import WorkshopsApp from '../apps/WorkshopsApp';
 import FlappyApp from '../apps/FlappyApp';
+import SnakeApp from '../apps/SnakeApp';
 import MailApp from '../apps/MailApp';
 import TerminalApp from '../apps/TerminalApp';
 import { profile } from '../data';
@@ -19,6 +20,7 @@ export const apps = [
     { id: 'experience', label: 'Experience', title: 'Experience', icon: NotePencil, color: '#c2410c', component: ExperienceApp, size: { w: 720, h: 460 } },
     { id: 'skills', label: 'Skills', title: 'Skills', icon: GearSix, color: '#475569', component: SkillsApp, size: { w: 700, h: 480 } },
     { id: 'game', label: 'Flappy Packet', title: 'Flappy Packet', icon: GameController, color: '#4338ca', component: FlappyApp, size: { w: 540, h: 460 } },
+    { id: 'snake', label: 'Byte Snake', title: 'Byte Snake', icon: Path, color: '#15803d', component: SnakeApp, size: { w: 460, h: 500 } },
     { id: 'mail', label: 'Contact', title: 'Contact & Booking', icon: EnvelopeSimple, color: '#0369a1', component: MailApp, size: { w: 640, h: 540 } },
     { id: 'terminal', label: 'Terminal', title: 'Terminal (zsh)', icon: TerminalWindow, color: '#1f2937', component: TerminalApp, size: { w: 660, h: 420 } },
     // Resume only appears once profile.resume points at a file
